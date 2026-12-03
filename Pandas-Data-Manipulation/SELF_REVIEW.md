@@ -10,6 +10,6 @@
 - [x] Exported cleaned data to CSV.
 - [x] Exported cleaned data to Parquet.
 - [x] Compared CSV and Parquet file sizes.
-- [ ] Captured output screenshots.
+- [x] Captured output screenshots.
 - [ ] Completed CIA mentor interactions.
 - [ ] Received code review.

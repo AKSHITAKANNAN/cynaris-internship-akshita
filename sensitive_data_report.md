@@ -65,3 +65,20 @@
 - [x] Checked error handling using a nonexistent route.
 
 **Testing Status:** Basic audit checks completed. Further testing is required for complete verification.
+
+## 7. Additional Remediation and Verification Notes
+
+### Recommended Actions
+- Configure HTTPS for all application traffic.
+- Enable Secure, HttpOnly, and appropriate SameSite cookie attributes.
+- Review all client-side JavaScript files and application endpoints for exposed secrets.
+- Hide unnecessary server-version information.
+- Retest the application after applying security fixes.
+
+### Audit Limitations
+- Testing was performed only against the local DVWA lab.
+- No login credentials were submitted.
+- Password transmission was not tested.
+- No packet capture or Burp Suite interception was performed.
+- The secret-pattern search covered only the returned homepage HTML.
+- These results do not represent a complete application-wide security assessment.

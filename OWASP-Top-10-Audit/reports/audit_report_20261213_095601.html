@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Top 10 Security Audit Report - 20261213_095601</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --critical: #991b1b;
+      --high: #dc2626;
+      --medium: #d97706;
+      --low: #2563eb;
+      --info: #475569;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    .meta-item {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(90px, 1fr));
+      gap: 0.75rem;
+      text-align: center;
+    }
+    .sev-box {
+      border-radius: 8px;
+      padding: 0.85rem 0.5rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .sev-count {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge-Critical { background: var(--critical); }
+    .badge-High { background: var(--high); }
+    .badge-Medium { background: var(--medium); }
+    .badge-Low { background: var(--low); }
+    .badge-Info { background: var(--info); }
+    .cov-Tested { background: #15803d; }
+    .cov-Partially { background: #d97706; }
+    .cov-Not { background: #64748b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      word-break: break-word;
+    }
+    .finding {
+      border-left: 4px solid var(--border);
+      padding-left: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .finding-Critical { border-left-color: var(--critical); }
+    .finding-High { border-left-color: var(--high); }
+    .finding-Medium { border-left-color: var(--medium); }
+    .finding-Low { border-left-color: var(--low); }
+    .finding-Info { border-left-color: var(--info); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>OWASP Top 10 Automated Security Audit Report</h1>
+      <p style="color: var(--muted); margin-bottom: 1rem;">
+        Non-destructive authorized assessment against the local DVWA lab environment.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Run ID:</strong> 20261213_095601</div>
+        <div class="meta-item"><strong>Timestamp (UTC):</strong> 2026-12-13 09:56:08 UTC</div>
+        <div class="meta-item"><strong>Target URL:</strong> <code>http://127.0.0.1:8082</code></div>
+        <div class="meta-item"><strong>Server Banner:</strong> <code>Apache/2.4.25 (Debian)</code></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Executive Summary</h2>
+      <div class="summary-grid">
+        
+        <div class="sev-box">
+          <div class="sev-count">0</div>
+          <div><span class="badge badge-Critical">Critical</span></div>
+        </div>
+        
+        <div class="sev-box">
+          <div class="sev-count">2</div>
+          <div><span class="badge badge-High">High</span></div>
+        </div>
+        
+        <div class="sev-box">
+          <div class="sev-count">3</div>
+          <div><span class="badge badge-Medium">Medium</span></div>
+        </div>
+        
+        <div class="sev-box">
+          <div class="sev-count">1</div>
+          <div><span class="badge badge-Low">Low</span></div>
+        </div>
+        
+        <div class="sev-box">
+          <div class="sev-count">1</div>
+          <div><span class="badge badge-Info">Info</span></div>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    <div class="card">
+      <h2>Detailed Findings (7)</h2>
+      
+      
+      <div class="finding finding-High">
+        <h3>
+          <span class="badge badge-High">High</span>
+          OWASP-001: DVWA Security Level Configured to &#39;Low&#39;
+        </h3>
+        <p><strong>OWASP Category:</strong> A05:2021 - Security Misconfiguration | <strong>Source:</strong> HTTP Audit</p>
+        <p>The application issued cookie &#39;security=low&#39;, which in DVWA corresponds to its intentionally minimal security profile (module-level input validation was not dynamically tested in this passive audit).</p>
+        <p><strong>Evidence:</strong> <code>Set-Cookie: security=low observed in HTTP response headers.</code></p>
+        <p><strong>Remediation:</strong> Set DVWA security level to &#39;high&#39; or &#39;impossible&#39; outside training exercises.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/http_audit.json</code></p>
+        
+      </div>
+      
+      <div class="finding finding-High">
+        <h3>
+          <span class="badge badge-High">High</span>
+          OWASP-002: Sensitive Administrative or Configuration Endpoints Accessible Without Authentication
+        </h3>
+        <p><strong>OWASP Category:</strong> A01:2021 - Broken Access Control | <strong>Source:</strong> HTTP Audit / Gobuster</p>
+        <p>Sensitive setup or configuration endpoints returned HTTP 200 OK without requiring authentication, with redacted response snippets confirming exposure. Apache directory indexing is also enabled on one or more paths.</p>
+        <p><strong>Evidence:</strong> <code>/setup.php (HTTP 200): &#34;Setup :: Damn Vulnerable Web Application (DVWA) v1.10 *Development* | Setup DVWA | Instructions | About | Database Setup | Click on the &#39;Create / Reset Database&#39; button below to create or reset your database. | If you get an error make sure you have the correct user credentials in: | /var/www/html/config/config.inc....&#34; | /config/ (HTTP 200, directory listing enabled): &#34;Index of /config | Index of /config | Name | Last modified | Size | Description | Parent Directory | - | config.inc.php | 2018-10-12 17:44 | 1.8K | config.inc.php.bak | 2026-12-01 16:34 | 1.8K | config.inc.php.dist | 2018-10-12 17:44 | 1.8K | Apache/2.4.25 (Debian) Server at 127.0.0.1 Port 8082&#34; | /php.ini (HTTP 200): &#34;; This file attempts to overwrite the original php.ini file. Doesnt always work. | magic_quotes_gpc = Off | allow_url_fopen on | allow_url_include on&#34;</code></p>
+        <p><strong>Remediation:</strong> Require administrative authentication for setup endpoints, disable Apache directory indexing (Options -Indexes), remove .bak backup files from web roots, and block direct HTTP access to /config/ and /php.ini.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/http_audit.json</code></p>
+        
+      </div>
+      
+      <div class="finding finding-Medium">
+        <h3>
+          <span class="badge badge-Medium">Medium</span>
+          OWASP-003: Missing Recommended HTTP Security Headers
+        </h3>
+        <p><strong>OWASP Category:</strong> A05:2021 - Security Misconfiguration | <strong>Source:</strong> HTTP Audit / curl</p>
+        <p>Responses omit defense-in-depth HTTP headers that mitigate clickjacking, MIME-type sniffing, and cross-site scripting.</p>
+        <p><strong>Evidence:</strong> <code>Missing headers: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy</code></p>
+        <p><strong>Remediation:</strong> Configure Apache to send Content-Security-Policy, X-Frame-Options, X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/http_audit.json</code></p>
+        
+      </div>
+      
+      <div class="finding finding-Medium">
+        <h3>
+          <span class="badge badge-Medium">Medium</span>
+          OWASP-004: Session and Application Cookies Missing Security Attributes
+        </h3>
+        <p><strong>OWASP Category:</strong> A07:2021 - Identification and Authentication Failures | <strong>Source:</strong> HTTP Audit</p>
+        <p>Observed cookies lack protective attributes (HttpOnly, Secure, SameSite), increasing exposure to client-side script access, plaintext transmission, or CSRF. Note: the Secure flag requires HTTPS (see Unencrypted HTTP Transport finding).</p>
+        <p><strong>Evidence:</strong> <code>PHPSESSID missing [HttpOnly, Secure, SameSite]; security missing [HttpOnly, Secure, SameSite]</code></p>
+        <p><strong>Remediation:</strong> Set HttpOnly, SameSite=Lax or Strict, and Secure (once HTTPS is enabled).</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/http_audit.json</code></p>
+        
+      </div>
+      
+      <div class="finding finding-Medium">
+        <h3>
+          <span class="badge badge-Medium">Medium</span>
+          OWASP-005: Unencrypted HTTP Transport in Use
+        </h3>
+        <p><strong>OWASP Category:</strong> A02:2021 - Cryptographic Failures | <strong>Source:</strong> Preflight / HTTP Audit</p>
+        <p>The application is served over plaintext HTTP (http://127.0.0.1:8082) without TLS, exposing credentials and session tokens to interception on untrusted networks.</p>
+        <p><strong>Evidence:</strong> <code>Target scheme: http (http://127.0.0.1:8082)</code></p>
+        <p><strong>Remediation:</strong> Terminate TLS (HTTPS) in front of the application and enforce HSTS.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/http_audit.json</code></p>
+        
+      </div>
+      
+      <div class="finding finding-Low">
+        <h3>
+          <span class="badge badge-Low">Low</span>
+          OWASP-006: Web Server Product and Version Banner Disclosure
+        </h3>
+        <p><strong>OWASP Category:</strong> A05:2021 - Security Misconfiguration | <strong>Source:</strong> Nmap / HTTP Audit</p>
+        <p>The web server discloses explicit software product and version strings in HTTP headers and service banners, aiding reconnaissance. Software lifecycle and vulnerability status were not evaluated against a CVE or vendor support database.</p>
+        <p><strong>Evidence:</strong> <code>HTTP Server: Apache/2.4.25 (Debian); Nmap 8082/tcp: http (Apache httpd 2.4.25)</code></p>
+        <p><strong>Remediation:</strong> Configure Apache with &#39;ServerTokens Prod&#39; and &#39;ServerSignature Off&#39; to minimize banner disclosure, and verify the disclosed version against vendor security advisories.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/nmap_scan.txt</code></p>
+        
+      </div>
+      
+      <div class="finding finding-Info">
+        <h3>
+          <span class="badge badge-Info">Info</span>
+          OWASP-007: Additional Application Surface Paths Enumerated
+        </h3>
+        <p><strong>OWASP Category:</strong> Informational - Surface Enumeration | <strong>Source:</strong> Gobuster</p>
+        <p>Directory enumeration identified 10 additional non-404 path(s) excluding endpoints already reported under Broken Access Control. Paths returning 403 Forbidden indicate functioning access restrictions rather than misconfigurations.</p>
+        <p><strong>Evidence:</strong> <code>Non-403 paths: /docs (301), /external (301), /favicon.ico (200), /index.php (302), /phpinfo.php (302), /robots.txt (200); Access-restricted paths: /.htaccess (403), /.hta (403), /.htpasswd (403), /server-status (403)</code></p>
+        <p><strong>Remediation:</strong> Verify whether public informational paths (e.g., /docs/, /external/) are needed.</p>
+        
+        <p style="color: var(--muted); font-size: 0.85rem;"><strong>Artifact:</strong> <code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/gobuster_dir.txt</code></p>
+        
+      </div>
+      
+      
+    </div>
+
+    <div class="card">
+      <h2>OWASP Top 10 (2021) Coverage</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Scope &amp; Assessment Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>A01:2021 - Broken Access Control</strong></td>
+            <td>
+              
+              <span class="badge cov-Partially">Partially Tested</span>
+            </td>
+            <td>Checked unauthenticated HTTP status and snippets on discovered/sensitive endpoints (Gobuster and HTTP checks). Authenticated IDOR, privilege escalation, and module authorization were not tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A02:2021 - Cryptographic Failures</strong></td>
+            <td>
+              
+              <span class="badge cov-Partially">Partially Tested</span>
+            </td>
+            <td>Verified transport scheme (HTTP vs HTTPS) and cookie Secure flag. TLS cipher suites, password hashing, and sensitive data inside files were not tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A03:2021 - Injection</strong></td>
+            <td>
+              
+              <span class="badge cov-Not">Not Tested</span>
+            </td>
+            <td>Active SQLi, XSS, and command injection probing are excluded in non-destructive mode.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A04:2021 - Insecure Design</strong></td>
+            <td>
+              
+              <span class="badge cov-Not">Not Tested</span>
+            </td>
+            <td>Business-logic flaws, workflow abuse, and rate-limiting design were not tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A05:2021 - Security Misconfiguration</strong></td>
+            <td>
+              
+              <span class="badge cov-Tested">Tested</span>
+            </td>
+            <td>Inspected HTTP security headers, DVWA security cookie, Apache directory indexing, server banner disclosure, and exposed surface endpoints.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A06:2021 - Vulnerable and Outdated Components</strong></td>
+            <td>
+              
+              <span class="badge cov-Partially">Partially Tested</span>
+            </td>
+            <td>Captured service/server banners via Nmap and HTTP headers. Automated CVE/EOL database matching and client/PHP dependency checks were not performed.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A07:2021 - Identification and Authentication Failures</strong></td>
+            <td>
+              
+              <span class="badge cov-Partially">Partially Tested</span>
+            </td>
+            <td>Checked session cookie attributes (HttpOnly, SameSite, Secure) and login form CSRF token presence. Default credentials, brute-force/lockout, and session fixation were not tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A08:2021 - Software and Data Integrity Failures</strong></td>
+            <td>
+              
+              <span class="badge cov-Not">Not Tested</span>
+            </td>
+            <td>Subresource integrity (SRI), deserialization, and deployment integrity were not tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A09:2021 - Security Logging and Monitoring Failures</strong></td>
+            <td>
+              
+              <span class="badge cov-Not">Not Tested</span>
+            </td>
+            <td>Application/server logging and alerting visibility were not accessible or tested.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A10:2021 - Server-Side Request Forgery (SSRF)</strong></td>
+            <td>
+              
+              <span class="badge cov-Not">Not Tested</span>
+            </td>
+            <td>Outbound URL-fetching parameters and SSRF vectors were not tested.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </div>
+
+    <div class="card">
+      <h2>Tool Execution Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Status</th>
+            <th>Exit Code</th>
+            <th>Evidence File</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>curl</td>
+            <td>OK</td>
+            <td>0</td>
+            <td><code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/curl_headers.txt</code></td>
+          </tr>
+          
+          <tr>
+            <td>nmap</td>
+            <td>OK</td>
+            <td>0</td>
+            <td><code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/nmap_scan.txt</code></td>
+          </tr>
+          
+          <tr>
+            <td>gobuster</td>
+            <td>OK</td>
+            <td>0</td>
+            <td><code>/home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_095601/gobuster_dir.txt</code></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Discovered Paths (12)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>Status</th>
+            <th>Size</th>
+            <th>Redirect</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><code>/.htaccess</code></td>
+            <td>403</td>
+            <td>295</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/.hta</code></td>
+            <td>403</td>
+            <td>290</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/.htpasswd</code></td>
+            <td>403</td>
+            <td>295</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/config</code></td>
+            <td>301</td>
+            <td>314</td>
+            <td><code>http://127.0.0.1:8082/config/</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/docs</code></td>
+            <td>301</td>
+            <td>312</td>
+            <td><code>http://127.0.0.1:8082/docs/</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/external</code></td>
+            <td>301</td>
+            <td>316</td>
+            <td><code>http://127.0.0.1:8082/external/</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/favicon.ico</code></td>
+            <td>200</td>
+            <td>1406</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/index.php</code></td>
+            <td>302</td>
+            <td>0</td>
+            <td><code>login.php</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/php.ini</code></td>
+            <td>200</td>
+            <td>148</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/phpinfo.php</code></td>
+            <td>302</td>
+            <td>0</td>
+            <td><code>login.php</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/robots.txt</code></td>
+            <td>200</td>
+            <td>26</td>
+            <td><code>-</code></td>
+          </tr>
+          
+          <tr>
+            <td><code>/server-status</code></td>
+            <td>403</td>
+            <td>299</td>
+            <td><code>-</code></td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </div>
+  </div>
+</body>
+</html>

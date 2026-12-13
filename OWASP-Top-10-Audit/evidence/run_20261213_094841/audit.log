@@ -1,0 +1,6 @@
+2026-12-13 15:18:41 [INFO] dvwa_audit: Starting audit run 20261213_094841 against http://127.0.0.1:8082
+2026-12-13 15:18:41 [INFO] dvwa_audit: Running curl: curl -sSIL --max-time 10 http://127.0.0.1:8082
+2026-12-13 15:18:41 [INFO] dvwa_audit: curl completed with exit code 7
+2026-12-13 15:18:41 [ERROR] dvwa_audit: Target http://127.0.0.1:8082 is unreachable: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-12-13 15:18:41 [ERROR] dvwa_audit: Aborting scan phases: Target http://127.0.0.1:8082 is unreachable: HTTPConnectionPool(host='127.0.0.1', port=8082): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8082): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-12-13 15:18:41 [INFO] dvwa_audit: Failure report written to /home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/reports/audit_report_20261213_094841.md

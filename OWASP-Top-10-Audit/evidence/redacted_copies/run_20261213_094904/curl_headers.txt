@@ -1,0 +1,29 @@
+$ curl -sSIL --max-time 10 http://127.0.0.1:8082
+--- EXIT CODE: 0 ---
+--- STDOUT ---
+HTTP/1.1 302 Found
+Date: Sun, 13 Dec 2026 09:49:04 GMT
+Server: Apache/2.4.25 (Debian)
+Set-Cookie: PHPSESSID=[REDACTED]; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=[REDACTED]; path=/
+Set-Cookie: security=low
+Location: login.php
+Content-Type: text/html; charset=UTF-8
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 09:49:04 GMT
+Server: Apache/2.4.25 (Debian)
+Set-Cookie: PHPSESSID=[REDACTED]; path=/
+Expires: Tue, 23 Jun 2009 12:00:00 GMT
+Cache-Control: no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=[REDACTED]; path=/
+Set-Cookie: security=low
+Content-Type: text/html;charset=utf-8
+
+
+--- STDERR ---
+

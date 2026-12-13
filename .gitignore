@@ -1,0 +1,10 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Pre-redaction historical evidence runs containing raw PHPSESSID session tokens
+OWASP-Top-10-Audit/evidence/run_20261213_094904/
+OWASP-Top-10-Audit/evidence/run_20261213_095003/
+OWASP-Top-10-Audit/evidence/run_20261213_095601/

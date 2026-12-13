@@ -1,0 +1,7 @@
+$ curl -sSIL --max-time 10 http://127.0.0.1:8082
+--- EXIT CODE: 7 ---
+--- STDOUT ---
+
+--- STDERR ---
+curl: (7) Failed to connect to 127.0.0.1:8082 after 0 ms: Could not connect to server
+

@@ -1,0 +1,14 @@
+2026-12-13 15:32:22 [INFO] dvwa_audit: Starting audit run 20261213_100222 against http://127.0.0.1:8082
+2026-12-13 15:32:22 [INFO] dvwa_audit: Running curl: curl -sSIL --max-time 10 http://127.0.0.1:8082
+2026-12-13 15:32:22 [INFO] dvwa_audit: curl completed with exit code 0
+2026-12-13 15:32:22 [INFO] dvwa_audit: DVWA verified at http://127.0.0.1:8082/login.php (title: Login :: Damn Vulnerable Web Application (DVWA) v1.10 *Development*)
+2026-12-13 15:32:22 [INFO] dvwa_audit: Running nmap: nmap -sV -Pn -p 8082 --reason -oX /home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_100222/nmap_scan.xml 127.0.0.1
+2026-12-13 15:32:28 [INFO] dvwa_audit: nmap completed with exit code 0
+2026-12-13 15:32:28 [INFO] dvwa_audit: Running gobuster: gobuster dir -u http://127.0.0.1:8082 -w /usr/share/dirb/wordlists/common.txt -t 10 --timeout 10s --no-error --no-progress --no-color -q
+2026-12-13 15:32:29 [INFO] dvwa_audit: gobuster completed with exit code 0
+2026-12-13 15:32:29 [INFO] dvwa_audit: Gobuster discovered 12 path(s)
+2026-12-13 15:32:29 [INFO] dvwa_audit: HTTP passive audit completed; saved evidence to http_audit.json
+2026-12-13 15:32:29 [INFO] dvwa_audit: Audit run 20261213_100222 complete with 7 finding(s).
+2026-12-13 15:32:29 [INFO] dvwa_audit: Evidence directory : /home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/evidence/run_20261213_100222
+2026-12-13 15:32:29 [INFO] dvwa_audit: Markdown report    : /home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/reports/audit_report_20261213_100222.md
+2026-12-13 15:32:29 [INFO] dvwa_audit: HTML report        : /home/akshita/cynaris-internship-akshita/OWASP-Top-10-Audit/reports/audit_report_20261213_100222.html

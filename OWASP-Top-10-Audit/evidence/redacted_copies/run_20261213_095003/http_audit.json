@@ -1,0 +1,65 @@
+{
+  "final_url": "http://127.0.0.1:8082/login.php",
+  "status_code": 200,
+  "server_header": "Apache/2.4.25 (Debian)",
+  "powered_by_header": "",
+  "present_security_headers": {},
+  "missing_security_headers": [
+    "Content-Security-Policy",
+    "X-Frame-Options",
+    "X-Content-Type-Options",
+    "Referrer-Policy",
+    "Permissions-Policy"
+  ],
+  "cookie_issues": [
+    {
+      "cookie": "PHPSESSID",
+      "missing_flags": "HttpOnly, Secure, SameSite",
+      "raw": "PHPSESSID=[REDACTED]; path=/"
+    },
+    {
+      "cookie": "security",
+      "missing_flags": "HttpOnly, Secure, SameSite",
+      "raw": "security=low"
+    }
+  ],
+  "dvwa_security_cookie": "low",
+  "has_login_csrf_token": true,
+  "unauthenticated_200_endpoints": [
+    {
+      "path": "/setup.php",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/config/",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/robots.txt",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/about.php",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/instructions.php",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/favicon.ico",
+      "status": "200",
+      "location": ""
+    },
+    {
+      "path": "/php.ini",
+      "status": "200",
+      "location": ""
+    }
+  ]
+}
